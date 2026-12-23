@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<link rel="canonical" href="https://bondexit.com/tools/bond-exit-calculator">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bond Exit Price Calculator — What a Sale Brings | BondExit.com</title>
+<meta name="description" content="Estimate what selling a bond before maturity brings: enter face value, coupon, market yield and years left. Price, proceeds and premium or discount update live.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bond Exit Price Calculator — What a Sale Brings">
+<meta property="og:description" content="Enter face value, coupon rate, market yield and years to maturity. The exit price per $100 of par, total proceeds and premium or discount update live.">
+<meta property="og:url" content="https://bondexit.com/tools/bond-exit-calculator">
+<meta property="og:image" content="https://bondexit.com/images/hero-wall-street-canyon.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Bond Exit Price Calculator — What a Sale Brings","description":"Estimate the sale price of a bond from its face value, coupon rate, market yield and years to maturity, with semiannual coupons.","author":{"@type":"Organization","name":"Prime Domain Capital"},"publisher":{"@type":"Organization","name":"Prime Domain Capital"},"datePublished":"2026-12-19","mainEntityOfPage":{"@type":"WebPage","@id":"https://bondexit.com/tools/bond-exit-calculator"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does a bond sell below par when market yields rise?","acceptedAnswer":{"@type":"Answer","text":"The coupon is fixed at issue. When buyers can earn a higher yield on new bonds, they pay less for an older bond's smaller coupon stream, so its price falls below par. When market yields fall below the coupon, the same logic runs in reverse and the bond sells at a premium."}},{"@type":"Question","name":"What yield should I enter?","acceptedAnswer":{"@type":"Answer","text":"Enter the yield buyers would demand today for a bond of this maturity and credit quality. This site's market-data page tracks the ICE BofA US Corporate Index effective yield — 5.97% on December 17, 2026 — as a starting reference. It is an index average, not a quote on any one bond."}},{"@type":"Question","name":"Does the calculator include accrued interest or dealer spreads?","acceptedAnswer":{"@type":"Answer","text":"No. It values the remaining coupons and principal at the yield entered, assuming the sale falls on a coupon date. Accrued interest, bid-ask spreads, commissions and taxes move actual proceeds and are not in the arithmetic."}}]}]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Spectral:wght@300;400;500&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d1b2a;--navy-2:#12283d;--paper:#f6f1e7;--cream:#ece4d0;--ink:#101820;--brass:#c9a45c;--line:rgba(201,164,92,.25);--dim:#a9b4c0}
+*{margin:0;padding:0;box-sizing:border-box}body{background:var(--navy);color:var(--paper);font-family:'Spectral',serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+nav.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:20px clamp(20px,4vw,52px);border-bottom:1px solid var(--line);font-family:'Archivo',sans-serif}
+.brand{font-size:15px;font-weight:700;letter-spacing:.24em;color:var(--brass);text-transform:uppercase;text-decoration:none}
+.price-tag{font-size:12px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}.price-tag b{color:var(--brass)}
+main{max-width:980px;margin:auto;padding:clamp(48px,8vw,96px) clamp(20px,4vw,52px) 80px}
+.eyebrow{font-family:'Archivo',sans-serif;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--brass);margin-bottom:22px}
+h1{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(40px,6vw,72px);line-height:1.08;overflow-wrap:break-word}h1 em{font-style:italic;color:var(--brass)}
+.lede{margin-top:24px;max-width:62ch;font-size:19px;color:var(--dim)}
+.card{background:var(--navy-2);border:1px solid var(--line);border-top:3px solid var(--brass);padding:clamp(22px,4vw,40px);margin-top:44px}
+label{display:block;font-family:'Archivo',sans-serif;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin:20px 0 8px}
+input,select{width:100%;padding:14px;font-size:18px;border:1px solid var(--line);background:var(--navy);color:var(--paper);border-radius:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.out{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:32px}@media(max-width:640px){.out{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);padding:20px}.box small{display:block;font-family:'Archivo',sans-serif;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.box strong{display:block;font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(24px,3vw,32px);margin-top:8px;color:var(--paper);overflow-wrap:break-word}
+.note{color:var(--dim);line-height:1.65;font-size:15px;margin-top:22px}.note a{color:var(--brass)}
+.summary{font-size:18px;color:var(--paper);margin-top:28px}
+h2{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(28px,4vw,40px);line-height:1.15;margin:56px 0 8px}
+h3{font-family:'Archivo',sans-serif;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin:32px 0 6px}
+.faq p{color:var(--dim);max-width:68ch}
+.foot{border-top:1px solid var(--line);padding:34px clamp(20px,4vw,52px);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--dim);font-size:14px}
+.foot a{color:var(--brass);text-decoration:none}
+</style></head><body>
+<nav class="top"><a class="brand" href="/">BondExit.com</a><span class="price-tag">For sale · <b>$14,888</b> Buy Now</span></nav>
+<main>
+<p class="eyebrow">Tools · Exit Pricing</p>
+<h1>The coupon was set at issue. <em>The exit price is set today.</em></h1>
+<p class="lede">A bond sold before maturity brings what a buyer will pay for its remaining coupons and principal, discounted at the yield the market demands now. When that yield sits above the coupon, the price falls below par; when it sits below, the bond commands a premium. Enter the position and the yield assumption, and the exit arithmetic follows.</p>
+<section class="card" aria-label="Bond exit price calculator">
+<div class="grid">
+<div><label for="face">Face (par) value ($)</label><input id="face" type="number" min="0" step="1000" value="100000"></div>
+<div><label for="coupon">Annual coupon rate (%)</label><input id="coupon" type="number" min="0" step="0.05" value="5.00"></div>
+<div><label for="yieldRate">Market yield — your assumption (%)</label><input id="yieldRate" type="number" min="0" step="0.01" value="5.97"></div>
+<div><label for="years">Years to maturity</label><input id="years" type="number" min="0" step="0.5" value="10"></div>
+</div>
+<div class="out">
+<div class="box"><small>Price per $100 of par</small><strong id="perHundred">—</strong></div>
+<div class="box"><small>Total proceeds</small><strong id="proceeds">—</strong></div>
+<div class="box"><small>Premium / (discount) vs par</small><strong id="premium">—</strong></div>
+<div class="box"><small>Annual coupon income</small><strong id="income">—</strong></div>
+</div>
+<p class="summary" id="summary"></p>
+<p class="note">The default yield is the ICE BofA US Corporate Index effective yield of 5.97% on December 17, 2026, from this site's <a href="/market-data">market-data page</a> (last updated December 21, 2026), where the same index's option-adjusted spread stood at 99 basis points and the 10-year Treasury yielded 4.99%. The yield field is your assumption about what buyers would demand for this bond today — an index average is a reference point, not a quote on any one bond, and a lower-rated or less liquid issue would price off a wider spread. Coupons are semiannual, the convention for U.S. corporate and Treasury bonds, and the sale is assumed to fall on a coupon date: accrued interest, dealer bid-ask spreads, commissions and taxes are not in the arithmetic. For information only, not investment advice or a price quote.</p>
+<p class="note">Cite this page: Prime Domain Capital, “Bond Exit Price Calculator,” BondExit.com. https://bondexit.com/tools/bond-exit-calculator</p>
+</section>
+<section class="faq" aria-label="Questions">
+<h2>Asked, and answered.</h2>
+<h3>Why does a bond sell below par when market yields rise?</h3>
+<p>The coupon is fixed at issue. When buyers can earn a higher yield on new bonds, they pay less for an older bond's smaller coupon stream, so its price falls below par. When market yields fall below the coupon, the same logic runs in reverse and the bond sells at a premium. The longer the maturity, the harder a given move in yield pushes the price, because more years of coupons are being repriced.</p>
+<h3>What yield should I enter?</h3>
+<p>Enter the yield buyers would demand today for a bond of this maturity and credit quality — in practice, the Treasury yield for the same maturity plus a credit spread. This site's <a href="/market-data" style="color:var(--brass)">market-data page</a> tracks both: on December 17, 2026, investment-grade corporate yields ran from 5.52% at one to three years to 6.53% at fifteen years and longer. Match the maturity first, then adjust for the issuer's rating.</p>
+<h3>Does the calculator include accrued interest or dealer spreads?</h3>
+<p>No. It values the remaining coupons and principal at the yield entered, assuming the sale falls on a coupon date. A seller between coupon dates also receives accrued interest from the buyer, and a dealer bid sits below the theoretical price by the bid-ask spread — wider for small lots and lower-rated names. Both move actual proceeds and neither is in the arithmetic above.</p>
+</section></main>
+<footer class="foot"><span>© 2026 Prime Domain Capital. Private holder selling its own domain assets.</span><span><a href="/">BondExit.com</a> · <a href="/market-data">Market data</a> · <a href="mailto:info@primedomaincapital.com">Contact</a></span></footer>
+<script>
+const $=id=>document.getElementById(id);
+const money=(n,d)=>n.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:d,maximumFractionDigits:d});
+function calc(){
+  const face=Math.max(0,+$('face').value||0);
+  const coupon=Math.max(0,+$('coupon').value||0);
+  const yld=Math.max(0,+$('yieldRate').value||0);
+  const years=Math.max(0,+$('years').value||0);
+  const periods=Math.round(years*2);
+  const halfCoupon=face*coupon/100/2;
+  const r=yld/100/2;
+  let proceeds;
+  if(periods===0){proceeds=face;}
+  else if(r===0){proceeds=halfCoupon*periods+face;}
+  else{proceeds=halfCoupon*(1-Math.pow(1+r,-periods))/r+face*Math.pow(1+r,-periods);}
+  const perHundred=face>0?proceeds/face*100:0;
+  const premium=proceeds-face;
+  const income=face*coupon/100;
+  $('perHundred').textContent=perHundred.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  $('proceeds').textContent=money(proceeds,0);
+  $('premium').textContent=(premium<0?'('+money(-premium,0)+')':money(premium,0));
+  $('income').textContent=money(income,0);
+  const relation=coupon>yld?'above':(coupon<yld?'below':'equal to');
+  const verdict=premium>0.5?'a premium of '+money(premium,0):(premium<-0.5?'a discount of '+money(-premium,0):'par, to the dollar');
+  $('summary').textContent='A '+money(face,0)+' bond paying a '+coupon.toFixed(2)+'% coupon with '+years.toLocaleString('en-US')+' years to maturity, priced at a '+yld.toFixed(2)+'% market yield — the coupon sits '+relation+' that yield — sells at '+perHundred.toFixed(2)+' per $100 of par. Proceeds come to '+money(proceeds,0)+', '+verdict+', while the position pays '+money(income,0)+' a year in coupons to whoever holds it.';
+}
+['face','coupon','yieldRate','years'].forEach(id=>$(id).addEventListener('input',calc));
+calc();
+</script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "1407571ec8bc45c3a082c91096558135"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
